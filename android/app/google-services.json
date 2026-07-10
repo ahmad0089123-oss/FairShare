@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "179817909765",
+    "project_id": "fairshare-935bc",
+    "storage_bucket": "fairshare-935bc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:179817909765:android:e8c8db6609ba3b631c966c",
+        "android_client_info": {
+          "package_name": "com.example.fair_share"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFwN7sojJbuuBRhRjWR49_nB87hTsOHAk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
