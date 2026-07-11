@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../controllers/auth_controller.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_textfield.dart';
+import 'login_screen.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -13,7 +14,6 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-
   final AuthController authController = Get.put(AuthController());
 
   final TextEditingController nameController = TextEditingController();
@@ -32,12 +32,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
   }
 
   void register() async {
-
     if (nameController.text.trim().isEmpty ||
         emailController.text.trim().isEmpty ||
         passwordController.text.trim().isEmpty ||
         confirmPasswordController.text.trim().isEmpty) {
-
       Get.snackbar(
         "Error",
         "Please fill all fields",
@@ -49,7 +47,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     if (passwordController.text.trim() !=
         confirmPasswordController.text.trim()) {
-
       Get.snackbar(
         "Error",
         "Passwords do not match",
@@ -74,11 +71,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
       body: Container(
         width: double.infinity,
         height: double.infinity,
-
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topLeft,
@@ -90,10 +85,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ],
           ),
         ),
-
         child: Stack(
           children: [
-
             Positioned(
               top: -70,
               right: -50,
@@ -106,7 +99,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
               ),
             ),
-
             Positioned(
               bottom: -60,
               left: -40,
@@ -119,7 +111,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
               ),
             ),
-
             SafeArea(
               child: SingleChildScrollView(
                 child: Padding(
@@ -127,10 +118,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     horizontal: 24,
                     vertical: 20,
                   ),
-
                   child: Column(
                     children: [
-
                       const SizedBox(height: 25),
 
                       const CircleAvatar(
@@ -172,13 +161,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(20),
                         ),
-
                         child: Padding(
                           padding: const EdgeInsets.all(22),
-
                           child: Column(
                             children: [
-
                               CustomTextField(
                                 controller: nameController,
                                 labelText: "Full Name",
@@ -190,7 +176,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               CustomTextField(
                                 controller: emailController,
                                 labelText: "Email Address",
-                                keyboardType: TextInputType.emailAddress,
+                                keyboardType:
+                                TextInputType.emailAddress,
                                 prefixIcon: Icons.email,
                               ),
 
@@ -214,16 +201,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                               const SizedBox(height: 30),
 
-                              Obx(() => CustomButton(
-                                text: authController.isLoading.value
-                                    ? "Registering..."
-                                    : "Register",
-
-                                onPressed: authController.isLoading.value
-                                    ? () {}
-                                    : register,
-                              )),
-
+                              Obx(
+                                    () => CustomButton(
+                                  text: authController.isLoading.value
+                                      ? "Registering..."
+                                      : "Register",
+                                  onPressed:
+                                  authController.isLoading.value
+                                      ? () {}
+                                      : register,
+                                ),
+                              ),
                             ],
                           ),
                         ),
@@ -232,9 +220,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       const SizedBox(height: 25),
 
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisAlignment:
+                        MainAxisAlignment.center,
                         children: [
-
                           const Text(
                             "Already have an account?",
                             style: TextStyle(
@@ -245,9 +233,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                           TextButton(
                             onPressed: () {
-                              // Login Screen
+                              Get.to(
+                                    () => const LoginScreen(),
+                                transition:
+                                Transition.rightToLeft,
+                                duration:
+                                const Duration(milliseconds: 300),
+                              );
                             },
-
                             child: const Text(
                               "Login",
                               style: TextStyle(
@@ -257,10 +250,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               ),
                             ),
                           ),
-
                         ],
                       ),
-
                     ],
                   ),
                 ),

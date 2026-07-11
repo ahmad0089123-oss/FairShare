@@ -8,24 +8,23 @@ class AuthRepository {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
+  // -----------------------------
   // Register User
+  // -----------------------------
   Future<UserModel> registerUser({
     required String name,
     required String email,
     required String password,
   }) async {
 
-    // Create user in Firebase Authentication
     UserCredential userCredential =
     await _auth.createUserWithEmailAndPassword(
       email: email,
       password: password,
     );
 
-    // Get generated UID
     String uid = userCredential.user!.uid;
 
-    // Create UserModel
     UserModel user = UserModel(
       uid: uid,
       name: name,
@@ -33,7 +32,6 @@ class AuthRepository {
       createdAt: DateTime.now(),
     );
 
-    // Save user in Firestore
     await _firestore
         .collection('users')
         .doc(uid)
@@ -41,4 +39,22 @@ class AuthRepository {
 
     return user;
   }
+
+  // -----------------------------
+  // Login User
+  // -----------------------------
+  Future<User> loginUser({
+    required String email,
+    required String password,
+  }) async {
+
+    UserCredential userCredential =
+    await _auth.signInWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+
+    return userCredential.user!;
+  }
+
 }
